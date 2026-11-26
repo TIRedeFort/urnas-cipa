@@ -2380,3 +2380,87 @@ body {
     .tse-seal-bottom { font-size: 0.5rem; margin-top: 0.3rem; }
     .cabinet-bottom-bar { padding: 2px 4px; flex-shrink: 0; font-size: 0.5rem; flex-direction: row; }
 }
+
+/* ==========================================================================
+   9. ADMIN & APURAÇÃO — SCROLL E RESPONSIVIDADE
+   Sobrescreve o travamento de altura/overflow aplicado à urna (seção 8).
+   Afeta apenas páginas com body.admin-body.
+   ========================================================================== */
+html:has(body.admin-body) {
+    height: auto;
+    min-height: 100%;
+    overflow-y: auto;
+}
+
+body.admin-body {
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.admin-body .admin-top-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+}
+
+.admin-body .header-brand-wrap { min-width: 0; }
+.admin-body .header-brand-wrap h1,
+.admin-body .header-brand-wrap p { overflow-wrap: anywhere; }
+
+.admin-body .top-nav-links { flex-wrap: wrap; }
+.admin-body .nav-btn { white-space: nowrap; }
+
+.admin-body .apuracao-actions-group { flex-wrap: wrap; }
+.admin-body .stat-card { min-width: 0; }
+.admin-body .stat-number { overflow-wrap: anywhere; }
+.admin-body .result-progress-wrap { min-width: 0; }
+.admin-body .result-info-header { gap: 0.5rem; flex-wrap: wrap; }
+.admin-body .result-info-header > * { min-width: 0; overflow-wrap: anywhere; }
+.admin-body img { max-width: 100%; }
+
+.admin-body .tse-modal-backdrop,
+.admin-body .suspense-modal-backdrop {
+    overflow-y: auto;
+    align-items: flex-start;
+}
+.admin-body .tse-modal-backdrop > *,
+.admin-body .suspense-modal-backdrop > * { margin: auto; }
+.admin-body .bu-ticket-container { max-height: none; }
+
+@media (max-width: 1024px) {
+    .admin-body .admin-top-header { padding: 0.75rem 1rem; }
+    .admin-body .admin-container { padding: 0 1rem; }
+}
+
+@media (max-width: 850px) {
+    .admin-body .admin-top-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .admin-body .top-nav-links { justify-content: flex-start; }
+    .admin-body .apuracao-actions-group > button { flex: 1 1 200px; }
+}
+
+@media (max-width: 700px) {
+    .admin-body .admin-top-header { position: static; }
+    .admin-body .nav-btn { white-space: normal; }
+    .admin-body .apuracao-top-bar { padding: 1rem; }
+    .admin-body .section-title { font-size: 1.1rem; }
+    .admin-body .stat-card { padding: 0.9rem 0.6rem; }
+    .admin-body .stat-number { font-size: 1.5rem; }
+    .admin-body .stat-label { font-size: 0.66rem; }
+    .admin-body .candidate-result-row { padding: 0.75rem; gap: 0.75rem; }
+    .admin-body .result-photo-mini { width: 40px; height: 52px; }
+    .admin-body .result-info-header { font-size: 0.85rem; }
+}
+
+@media (max-width: 420px) {
+    .admin-body .stats-summary-grid { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .admin-body .apuracao-actions-group { flex-direction: column; }
+    .admin-body .apuracao-actions-group > button { flex: none; width: 100%; }
+}
